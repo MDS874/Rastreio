@@ -1,0 +1,200 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Tracking Page — RastreioExpress
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.tracking-page {
+  background: linear-gradient(160deg, #131921 0%, #232f3e 40%, #37475a 100%);
+  background-attachment: fixed;
+}
+
+/* ── Hero / Search card ──────────────────────────────────────────────────── */
+
+.hero-section {
+  padding-top: 4rem;
+  padding-bottom: 1.5rem;
+}
+
+.search-card {
+  border-radius: 16px !important;
+}
+
+.tracking-input {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: 'Courier New', monospace;
+  font-size: 1.05rem;
+}
+
+.tracking-input::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: inherit;
+}
+
+/* ── Status banners ─────────────────────────────────────────────────────── */
+
+.status-pending {
+  background: linear-gradient(135deg, #4a5568, #2d3748);
+  color: #fff;
+}
+
+.status-shipped {
+  background: linear-gradient(135deg, #0066c0, #004f9a);
+  color: #fff;
+}
+
+.status-delivered {
+  background: linear-gradient(135deg, #276749, #1e4d36);
+  color: #fff;
+}
+
+/* ── Event timeline ─────────────────────────────────────────────────────── */
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: #dee2e6;
+  border-radius: 1px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 1.4rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.62rem;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #adb5bd;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #dee2e6;
+}
+
+.timeline-dot.latest {
+  background: #ff9900;
+  box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.25);
+}
+
+.timeline-dot.delivered {
+  background: #28a745;
+  box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.25);
+}
+
+.timeline-meta {
+  font-size: 0.78rem;
+  color: #6c757d;
+  margin-bottom: 2px;
+}
+
+.timeline-desc {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #212529;
+}
+
+/* ── Footer admin link ──────────────────────────────────────────────────── */
+
+.admin-secret-link {
+  color: transparent;
+  text-decoration: none;
+  user-select: none;
+  transition: color 0.4s;
+}
+
+.admin-secret-link:hover {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Status Stepper ─────────────────────────────────────────────────────── */
+
+.status-stepper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0.25rem 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Connecting line between steps */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(50% + 14px);
+  right: calc(-50% + 14px);
+  height: 2px;
+  background: #dee2e6;
+  z-index: -1;
+}
+
+.step--reached:not(:last-child)::after,
+.step--current:not(:last-child)::after {
+  background: #ff9900;
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #dee2e6;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: #adb5bd;
+  flex-shrink: 0;
+}
+
+.step--reached .step-dot {
+  background: #ff9900;
+  border-color: #ff9900;
+  color: #fff;
+}
+
+.step--current .step-dot {
+  background: #ff9900;
+  border-color: #ff9900;
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 153, 0, 0.25);
+}
+
+.step-label {
+  font-size: 0.7rem;
+  text-align: center;
+  color: #adb5bd;
+  margin-top: 0.4rem;
+  max-width: 70px;
+  line-height: 1.25;
+}
+
+.step--reached .step-label,
+.step--current .step-label {
+  color: #212529;
+  font-weight: 500;
+}
